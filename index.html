@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>D R I Z Z Y   S T U D I O S — You Dream It, I Build It</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="Print_Transparent.svg" type="image/svg+xml" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            // 🌞 CLEAN CALM YELLOW PALETTE (matches the lion logo)
+            brand: {
+              50:  '#fffdf5',
+              100: '#fdf6e3',
+              200: '#f9ebc4',
+              300: '#f2dc9c',
+              400: '#e8c56e',
+              500: '#d4a44a',
+              600: '#b8862c',
+              700: '#8f6620',
+              800: '#6b4c1a',
+              900: '#4a3411',
+              950: '#2a1d09',
+            },
+            lion: {
+              light: '#e8c56e',
+              main:  '#d4a44a',
+              deep:  '#b8862c',
+              dark:  '#3d2c10',
+            },
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'float-slow': 'float 9s ease-in-out infinite',
+            'fade-up': 'fadeUp 0.8s ease-out forwards',
+            'shimmer': 'shimmer 4s ease-in-out infinite',
+            'lion-float': 'lionFloat 5s ease-in-out infinite',
+            'lion-glow': 'lionGlow 3.5s ease-in-out infinite',
+            'mane-shine': 'maneShine 4s ease-in-out infinite',
+            'orbit': 'orbit 8s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            shimmer: {
+              '0%, 100%': { backgroundPosition: '0% 50%' },
+              '50%': { backgroundPosition: '100% 50%' },
+            },
+            lionFloat: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            lionGlow: {
+              '0%, 100%': { filter: 'drop-shadow(0 0 10px rgba(212,164,74,0.45))' },
+              '50%': { filter: 'drop-shadow(0 0 26px rgba(212,164,74,0.85))' },
+            },
+            maneShine: {
+              '0%, 100%': { opacity: '0.85' },
+              '50%': { opacity: '1' },
+            },
+            orbit: {
+              from: { transform: 'rotate(0deg) translateX(34px) rotate(0deg)' },
+              to:   { transform: 'rotate(360deg) translateX(34px) rotate(-360deg)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #fffdf5; }
+    ::-webkit-scrollbar-thumb { background: #f2dc9c; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d4a44a; }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #8f6620 0%, #b8862c 45%, #d4a44a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Hero H1 — DRIZZY STUDIOS display heading */
+    .drizzy-h1 {
+      background: linear-gradient(135deg, #8f6620 0%, #b8862c 45%, #d4a44a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      background-size: 200% 200%;
+      animation: shimmer 4s ease-in-out infinite;
+      font-size: clamp(1.8rem, 3vw, 4.6rem);
+      line-height: 0.96;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      word-spacing: 0.05em;
+    }
+
+    @media (max-width: 640px) {
+      .drizzy-h1 {
+        letter-spacing: 0.08em;
+        line-height: 1.02;
+      }
+    }
+
+    .hero-blob {
+      background: radial-gradient(circle at 30% 30%, rgba(212,164,74,0.35), transparent 65%),
+                  radial-gradient(circle at 70% 70%, rgba(242,220,156,0.55), transparent 65%);
+      filter: blur(60px);
+    }
+
+    .glass {
+      background: rgba(255, 253, 245, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .drizzy-wordmark {
+      letter-spacing: 0.18em;
+    }
+
+    /* ── LION LOGO ANIMATIONS ── */
+    .lion-logo {
+      animation: logoFloat 5.5s ease-in-out infinite, logoGlow 3.8s ease-in-out infinite;
+      filter: drop-shadow(0 0 10px rgba(212,164,74,0.35));
+      transform-origin: center;
+    }
+    .lion-logo:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-10px) scale(1.02); }
+    }
+
+    @keyframes logoGlow {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(212,164,74,0.4)); }
+      50% { filter: drop-shadow(0 0 28px rgba(212,164,74,0.85)); }
+    }
+
+    .lion-glow-wrap {
+      animation: lionGlow 3.5s ease-in-out infinite;
+    }
+
+    .brand-mark {
+      filter: drop-shadow(0 12px 18px rgba(212, 164, 74, 0.25)) saturate(1.2) contrast(1.08);
+      transform: translateY(-1px);
+    }
+
+    /* Gentle mane shimmer via SVG gradient shift */
+    @keyframes maneShift {
+      0%, 100% { stop-color: #d4a44a; }
+      50%      { stop-color: #e8c56e; }
+    }
+    .mane-stop-1 { animation: maneShift 4s ease-in-out infinite; }
+    .mane-stop-2 { animation: maneShift 4s ease-in-out infinite 2s; }
+
+    /* Orbiting spark around the hero lion */
+    .lion-orbit {
+      animation: orbit 8s linear infinite;
+      transform-origin: center;
+    }
+
+    /* Warm card shadow */
+    .card-warm {
+      box-shadow: 0 12px 30px -10px rgba(212, 164, 74, 0.18);
+    }
+    .card-warm:hover {
+      box-shadow: 0 30px 45px -12px rgba(212, 164, 74, 0.32);
+    }
+  </style>
+</head>
+
+<body class="font-body bg-brand-50 text-slate-800 antialiased selection:bg-brand-200">
+
+  <!-- ============================================================= -->
+  <!-- NAVBAR -->
+  <!-- ============================================================= -->
+  <nav class="fixed top-0 inset-x-0 z-50 glass border-b border-brand-200/60">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+
+        <!-- SVG logo -->
+        <a href="#" class="flex items-center group" aria-label="Drizzy Studios home">
+          <img
+            src="Print_Transparent.svg"
+            alt="Drizzy Studios logo"
+            class="brand-mark h-16 w-auto sm:h-20 md:h-24 object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+        </a>
+
+        <!-- Desktop nav -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#services" class="text-sm font-medium text-slate-700 hover:text-brand-600 transition">Services</a>
+          <a href="#process" class="text-sm font-medium text-slate-700 hover:text-brand-600 transition">Process</a>
+          <a href="#work" class="text-sm font-medium text-slate-700 hover:text-brand-600 transition">Work</a>
+          <a href="#contact" class="text-sm font-medium text-slate-700 hover:text-brand-600 transition">Contact</a>
+          <a href="#contact" class="px-5 py-2.5 rounded-full bg-slate-900 text-white text-sm font-semibold hover:bg-brand-500 hover:text-slate-900 hover:shadow-lg hover:shadow-brand-500/30 transition-all">
+            Start a project
+          </a>
+        </div>
+
+        <!-- Mobile menu button -->
+        <button id="menuBtn" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-brand-100 transition">
+          <i class="fa-solid fa-bars text-slate-700 text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4 space-y-2">
+        <a href="#services" class="block px-4 py-2 rounded-lg hover:bg-brand-100 text-sm font-medium">Services</a>
+        <a href="#process" class="block px-4 py-2 rounded-lg hover:bg-brand-100 text-sm font-medium">Process</a>
+        <a href="#work" class="block px-4 py-2 rounded-lg hover:bg-brand-100 text-sm font-medium">Work</a>
+        <a href="#contact" class="block px-4 py-2 rounded-lg bg-brand-500 text-slate-900 text-sm font-semibold">Start a project</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================= -->
+  <!-- HERO -->
+  <!-- ============================================================= -->
+  <section class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
+    <div class="absolute -top-20 -right-20 w-[500px] h-[500px] hero-blob rounded-full pointer-events-none"></div>
+    <div class="absolute top-1/2 -left-40 w-[400px] h-[400px] hero-blob rounded-full pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+        <div class="animate-fade-up">
+
+          <!-- 🚀 H1: D R I Z Z Y   S T U D I O S -->
+          <h1 class="drizzy-h1 font-display font-black mb-6">
+            <span class="block">D R I Z Z Y</span>
+            <span class="block">S T U D I O S</span>
+          </h1>
+
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-100 border border-brand-200 text-brand-700 text-xs font-semibold mb-6">
+            <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+            Available for new projects
+          </div>
+
+          <h2 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.1] tracking-tight text-slate-900">
+            You bring the idea.<br />
+            <span class="text-gradient">I build the website.</span>
+          </h2>
+
+          <p class="mt-6 text-lg text-slate-600 max-w-lg leading-relaxed">
+            Shipping platforms, crypto brokers, online banking, custom dashboards — DRIZZY STUDIOS
+            turns complex requirements into fast, secure, and beautiful web apps.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a href="#contact" class="px-7 py-3.5 rounded-full bg-slate-900 text-white font-semibold hover:bg-brand-500 hover:text-slate-900 hover:shadow-xl hover:shadow-brand-500/30 transition-all flex items-center gap-2">
+              Start your project <i class="fa-solid fa-arrow-right text-sm"></i>
+            </a>
+            <a href="#services" class="px-7 py-3.5 rounded-full bg-white border-2 border-brand-200 text-slate-800 font-semibold hover:border-brand-400 hover:text-brand-700 transition-all">
+              See services
+            </a>
+          </div>
+
+          <div class="mt-12 flex gap-8 sm:gap-12">
+            <div>
+              <div class="font-display font-extrabold text-3xl text-slate-900">40+</div>
+              <div class="text-sm text-slate-500 mt-1">Projects shipped</div>
+            </div>
+            <div class="border-l border-brand-200 pl-8 sm:pl-12">
+              <div class="font-display font-extrabold text-3xl text-slate-900">100%</div>
+              <div class="text-sm text-slate-500 mt-1">Satisfaction</div>
+            </div>
+            <div class="border-l border-brand-200 pl-8 sm:pl-12">
+              <div class="font-display font-extrabold text-3xl text-slate-900 flex items-center gap-1">
+                5<span class="text-brand-500">★</span>
+              </div>
+              <div class="text-sm text-slate-500 mt-1">Avg rating</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right visual: BIG animated lion + floating project cards -->
+        <div class="relative">
+          <div class="relative max-w-md mx-auto lg:mx-0 lg:ml-auto">
+
+            <!-- 🦁 HERO LION — big, glowing, floating -->
+            <div class="relative flex items-center justify-center py-6">
+              <!-- Soft radial glow behind -->
+              <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div class="w-72 h-72 rounded-full bg-brand-400/30 blur-3xl"></div>
+              </div>
+
+              <!-- Orbiting spark -->
+              <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <div class="w-1.5 h-1.5 rounded-full bg-brand-500 shadow-[0_0_10px_3px_rgba(212,164,74,0.8)] lion-orbit"></div>
+              </div>
+
+              <!-- Lion head hero -->
+              <img
+                src="Print_Transparent.svg"
+                alt="Drizzy Studios lion logo"
+                class="relative w-72 h-72 sm:w-80 sm:h-80 object-contain drop-shadow-[0_18px_28px_rgba(212,164,74,0.28)] lion-logo"
+              />
+            </div>
+
+            <!-- Floating project cards around lion -->
+            <div class="absolute -left-2 sm:-left-6 top-2 z-20 glass rounded-2xl p-3 shadow-xl border border-brand-200/70 flex items-center gap-3 animate-float">
+              <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=100&auto=format&fit=crop&q=80"
+                   class="w-12 h-12 rounded-xl object-cover" alt="Shipping" />
+              <div>
+                <div class="text-xs font-bold text-slate-900">ShipTrack Pro</div>
+                <div class="text-[10px] text-slate-500">Logistics platform</div>
+              </div>
+            </div>
+
+            <div class="absolute -right-2 sm:-right-6 bottom-4 z-20 glass rounded-2xl p-3 shadow-xl border border-brand-200/70 flex items-center gap-3 animate-float" style="animation-delay: 1.5s;">
+              <img src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?w=100&auto=format&fit=crop&q=80"
+                   class="w-12 h-12 rounded-xl object-cover" alt="Crypto" />
+              <div>
+                <div class="text-xs font-bold text-slate-900">CoinHarbor</div>
+                <div class="text-[10px] text-slate-500">Crypto broker</div>
+              </div>
+            </div>
+
+            <div class="absolute -left-1 sm:-left-4 bottom-0 z-20 glass rounded-2xl p-3 shadow-xl border border-brand-200/70 flex items-center gap-3 animate-float" style="animation-delay: 3s;">
+              <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=100&auto=format&fit=crop&q=80"
+                   class="w-12 h-12 rounded-xl object-cover" alt="Banking" />
+              <div>
+                <div class="text-xs font-bold text-slate-900">NeoBank</div>
+                <div class="text-[10px] text-slate-500">Online banking</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- TRUSTED BY -->
+  <!-- ============================================================= -->
+  <section class="py-10 border-y border-brand-200 bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <p class="text-center text-xs font-semibold uppercase tracking-widest text-slate-400 mb-6">
+        Trusted by founders & teams worldwide
+      </p>
+      <div class="flex flex-wrap justify-center items-center gap-x-12 gap-y-6 opacity-60">
+        <span class="font-display font-bold text-xl text-slate-700">ShipFlow</span>
+        <span class="font-display font-bold text-xl text-slate-700">CoinBase</span>
+        <span class="font-display font-bold text-xl text-slate-700">NeoPay</span>
+        <span class="font-display font-bold text-xl text-slate-700">LogiTrack</span>
+        <span class="font-display font-bold text-xl text-slate-700">BankWise</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- SERVICES -->
+  <!-- ============================================================= -->
+  <section id="services" class="py-20 md:py-28 bg-brand-50">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+      <div class="max-w-2xl mb-14">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-200 text-brand-800 text-xs font-bold mb-4">
+          <i class="fa-solid fa-layer-group text-[10px]"></i> WHAT I BUILD
+        </div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900">
+          Websites that <span class="text-gradient">move businesses</span> forward
+        </h2>
+        <p class="mt-4 text-lg text-slate-600">
+          From fintech to logistics — DRIZZY STUDIOS specialises in high-security, data-driven platforms.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div class="group bg-white rounded-3xl overflow-hidden border border-brand-100 card-warm hover:border-brand-300 transition-all duration-300 hover:-translate-y-2">
+          <div class="relative h-44 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=600&auto=format&fit=crop&q=80"
+                 alt="Shipping" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent"></div>
+            <div class="absolute top-4 left-4 w-11 h-11 rounded-xl bg-white/95 backdrop-blur flex items-center justify-center shadow-lg">
+              <i class="fa-solid fa-truck-fast text-brand-600 text-lg"></i>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Shipping & Logistics</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Real-time tracking, fleet management, rate calculators and customer portals.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-brand-100 text-brand-700">Tracking</span>
+              <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-brand-100 text-brand-700">Fleet</span>
+              <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-brand-100 text-brand-700">Quotes</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://bloom-haven-ten.vercel.app/" target="_blank" rel="noopener noreferrer" class="group block bg-white rounded-3xl overflow-hidden border border-brand-100 card-warm hover:border-brand-300 transition-all duration-300 hover:-translate-y-2">
+          <div class="relative h-44 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=600&auto=format&fit=crop&q=80"
+                 alt="Crypto" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent"></div>
+            <div class="absolute top-4 left-4 w-11 h-11 rounded-xl bg-white/95 backdrop-blur flex items-center justify-center shadow-lg">
+              <i class="fa-brands fa-bitcoin text-brand-600 text-lg"></i>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Crypto Broker</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Order books, KYC/AML flows, wallet integration and real-time trading charts.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-brand-100 text-brand-700">Trading</span>
+              <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-brand-100 text-brand-700">Wallets</span>
+              <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-brand-100 text-brand-700">KYC</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://bloom-haven-ten.vercel.app/" target="_blank" rel="noopener noreferrer" class="group block bg-white rounded-3xl overflow-hidden border border-brand-100 card-warm hover:border-brand-300 transition-all duration-300 hover:-translate-y-2">
+          <div class="relative h-44 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1601597111158-2fceff292cdc?w=600&auto=format&fit=crop&q=80"
+                 alt="Banking" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent"></div>
+            <div class="absolute top-4 left-4 w-11 h-11 rounded-xl bg-white/95 backdrop-blur flex items-center justify-center shadow-lg">
+              <i class="fa-solid fa-building-columns text-brand-600 text-lg"></i>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Online Banking</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Account dashboards, transfers, bill pay, card management and multi-factor auth.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-brand-100 text-brand-700">Accounts</span>
+              <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-brand-100 text-brand-700">Payments</span>
+              <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-brand-100 text-brand-700">2FA</span>
+            </div>
+          </div>
+        </a>
+
+        <div class="group bg-white rounded-3xl overflow-hidden border border-brand-100 card-warm hover:border-brand-300 transition-all duration-300 hover:-translate-y-2">
+          <div class="relative h-44 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&auto=format&fit=crop&q=80"
+                 alt="Custom" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent"></div>
+            <div class="absolute top-4 left-4 w-11 h-11 rounded-xl bg-white/95 backdrop-blur flex items-center justify-center shadow-lg">
+              <i class="fa-solid fa-wand-magic-sparkles text-brand-600 text-lg"></i>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Custom & E-commerce</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Online stores, booking systems, membership sites or any custom web app.
+            </p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-brand-100 text-brand-700">Shopify</span>
+              <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-brand-100 text-brand-700">Booking</span>
+              <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-brand-100 text-brand-700">Custom</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- PROCESS -->
+  <!-- ============================================================= -->
+  <section id="process" class="py-20 md:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl mb-14">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-200 text-brand-800 text-xs font-bold mb-4">
+          <i class="fa-solid fa-route text-[10px]"></i> HOW IT WORKS
+        </div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900">
+          From <span class="text-gradient">idea to launch</span> in 3 steps
+        </h2>
+        <p class="mt-4 text-lg text-slate-600">
+          A simple, transparent process with weekly updates and no surprises.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+        <div class="relative p-8 rounded-3xl bg-gradient-to-br from-brand-100 to-white border border-brand-200 hover:shadow-xl transition-all">
+          <div class="font-display font-extrabold text-6xl text-brand-300 leading-none mb-4">01</div>
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-3">Discovery Call</h3>
+          <p class="text-slate-600 leading-relaxed">
+            You share your idea, goals and must-have features. I ask questions and suggest the best tech approach.
+          </p>
+          <div class="mt-6 w-12 h-1 rounded-full bg-brand-500"></div>
+        </div>
+
+        <div class="relative p-8 rounded-3xl bg-gradient-to-br from-brand-100 to-white border border-brand-200 hover:shadow-xl transition-all">
+          <div class="font-display font-extrabold text-6xl text-brand-300 leading-none mb-4">02</div>
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-3">Design & Build</h3>
+          <p class="text-slate-600 leading-relaxed">
+            I create a clickable prototype and then develop the full site. You get weekly preview links.
+          </p>
+          <div class="mt-6 w-12 h-1 rounded-full bg-brand-500"></div>
+        </div>
+
+        <div class="relative p-8 rounded-3xl bg-gradient-to-br from-brand-100 to-white border border-brand-200 hover:shadow-xl transition-all">
+          <div class="font-display font-extrabold text-6xl text-brand-300 leading-none mb-4">03</div>
+          <h3 class="font-display font-bold text-xl text-slate-900 mb-3">Launch & Support</h3>
+          <p class="text-slate-600 leading-relaxed">
+            We deploy, test everything and I hand over the keys. Ongoing support available if you need it.
+          </p>
+          <div class="mt-6 w-12 h-1 rounded-full bg-brand-500"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- WORK -->
+  <!-- ============================================================= -->
+  <section id="work" class="py-20 md:py-28 bg-slate-900 text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-15">
+      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&auto=format&fit=crop&q=80"
+           alt="Network" class="w-full h-full object-cover" />
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-900/95 to-brand-950/40"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl mb-14">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/20 text-brand-300 text-xs font-bold mb-4 border border-brand-500/30">
+          <i class="fa-solid fa-briefcase text-[10px]"></i> RECENT WORK
+        </div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight">
+          Projects <span class="text-brand-400">DRIZZY</span> is proud of
+        </h2>
+        <p class="mt-4 text-lg text-slate-300">
+          Real platforms built for real clients — from concept to production.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="group rounded-3xl overflow-hidden border border-white/10 hover:border-brand-400/60 transition-all bg-white/5">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=700&auto=format&fit=crop&q=80"
+                 alt="ShipTrack" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent"></div>
+          </div>
+          <div class="p-6">
+            <div class="text-xs font-bold text-brand-400 uppercase tracking-wider mb-2">Logistics Platform</div>
+            <h3 class="font-display font-bold text-xl mb-2">ShipTrack Pro</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Full fleet management with real-time GPS tracking and automated rate quoting.
+            </p>
+          </div>
+        </div>
+
+        <a href="https://bloom-haven-ten.vercel.app/" target="_blank" rel="noopener noreferrer" class="group block rounded-3xl overflow-hidden border border-white/10 hover:border-brand-400/60 transition-all bg-white/5">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=700&auto=format&fit=crop&q=80"
+                 alt="CoinHarbor" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent"></div>
+          </div>
+          <div class="p-6">
+            <div class="text-xs font-bold text-brand-400 uppercase tracking-wider mb-2">Crypto Brokerage</div>
+            <h3 class="font-display font-bold text-xl mb-2">CoinHarbor</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Real-time order books, wallet integration and full KYC/AML compliance.
+            </p>
+          </div>
+        </a>
+
+        <a href="https://bloom-haven-ten.vercel.app/" target="_blank" rel="noopener noreferrer" class="group block rounded-3xl overflow-hidden border border-white/10 hover:border-brand-400/60 transition-all bg-white/5">
+          <div class="relative h-56 overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1601597111158-2fceff292cdc?w=700&auto=format&fit=crop&q=80"
+                 alt="NeoBank" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent"></div>
+          </div>
+          <div class="p-6">
+            <div class="text-xs font-bold text-brand-400 uppercase tracking-wider mb-2">Digital Banking</div>
+            <h3 class="font-display font-bold text-xl mb-2">NeoBank</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Modern banking dashboard with instant transfers and multi-factor authentication.
+            </p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- CTA BANNER -->
+  <!-- ============================================================= -->
+  <section class="py-20 bg-brand-50">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="relative rounded-[2.5rem] overflow-hidden bg-gradient-to-br from-brand-400 via-brand-500 to-brand-600 p-10 md:p-16">
+        <div class="absolute inset-0 opacity-20">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600&auto=format&fit=crop&q=80"
+               alt="Team" class="w-full h-full object-cover" />
+        </div>
+
+        <div class="relative flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div class="max-w-2xl text-center lg:text-left">
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 leading-tight">
+              Have a project in mind?<br class="hidden sm:block" />
+              <span class="text-brand-900">Let's make it real.</span>
+            </h2>
+            <p class="mt-4 text-slate-800 text-lg">
+              Free consultation. No commitment. Just a conversation about your idea.
+            </p>
+          </div>
+          <a href="#contact"
+             class="shrink-0 px-8 py-4 rounded-full bg-slate-900 text-white font-bold hover:bg-slate-800 hover:shadow-2xl transition-all flex items-center gap-2 group">
+            Get a free quote
+            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- CONTACT -->
+  <!-- ============================================================= -->
+  <section id="contact" class="py-20 md:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-200 text-brand-800 text-xs font-bold mb-4">
+            <i class="fa-solid fa-comments text-[10px]"></i> LET'S TALK
+          </div>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-900">
+            Tell me about <span class="text-gradient">your idea</span>
+          </h2>
+          <p class="mt-4 text-lg text-slate-600 max-w-md">
+            Fill in the form and DRIZZY STUDIOS will get back to you within 24 hours with a plan, timeline and cost estimate.
+          </p>
+
+          <div class="mt-8 space-y-4">
+            <div class="flex items-center gap-4 p-4 rounded-2xl bg-brand-50 border border-brand-100 hover:border-brand-300 transition">
+              <div class="w-12 h-12 rounded-xl bg-brand-200 flex items-center justify-center">
+                <i class="fa-solid fa-envelope text-brand-700"></i>
+              </div>
+              <div>
+                <div class="text-xs text-slate-500 font-medium">Email</div>
+                <div class="font-semibold text-slate-900">canadiandrizzy@gmail.com</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 p-4 rounded-2xl bg-brand-50 border border-brand-100 hover:border-brand-300 transition">
+              <div class="w-12 h-12 rounded-xl bg-brand-200 flex items-center justify-center">
+                <i class="fa-solid fa-phone text-brand-700"></i>
+              </div>
+              <div>
+                <div class="text-xs text-slate-500 font-medium">Phone</div>
+                <div class="font-semibold text-slate-900">+2347061734919</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4 p-4 rounded-2xl bg-brand-50 border border-brand-100 hover:border-brand-300 transition">
+              <div class="w-12 h-12 rounded-xl bg-brand-200 flex items-center justify-center">
+                <i class="fa-solid fa-clock text-brand-700"></i>
+              </div>
+              <div>
+                <div class="text-xs text-slate-500 font-medium">Working hours</div>
+                <div class="font-semibold text-slate-900">Active 24/7</div>
+              </div>
+            </div>
+
+            <a href="https://wa.me/2347061734919" target="_blank" rel="noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-[#25D366] text-white border border-[#25D366] hover:opacity-95 transition shadow-lg shadow-[#25D366]/20">
+              <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+              </div>
+              <div>
+                <div class="text-xs text-white/80 font-medium">WhatsApp</div>
+                <div class="font-semibold">Message on WhatsApp</div>
+              </div>
+            </a>
+          </div>
+
+          <div class="mt-8 rounded-3xl overflow-hidden shadow-xl border border-brand-200">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&auto=format&fit=crop&q=80"
+                 alt="Team collaboration" class="w-full h-56 object-cover" />
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-brand-200 shadow-2xl shadow-brand-500/10 p-8 md:p-10 lg:sticky lg:top-28">
+          <h3 class="font-display font-bold text-2xl text-slate-900 mb-6">Send your project brief</h3>
+
+          <form id="ideaForm" class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2">Your name</label>
+                <input type="text" id="name" required placeholder="Alex Rivera"
+                       class="w-full px-4 py-3 rounded-xl border border-brand-200 bg-brand-50 focus:bg-white focus:border-brand-500 focus:ring-4 focus:ring-brand-500/20 outline-none transition text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-semibold text-slate-700 mb-2">Email</label>
+                <input type="email" id="email" required placeholder="alex@company.com"
+                       class="w-full px-4 py-3 rounded-xl border border-brand-200 bg-brand-50 focus:bg-white focus:border-brand-500 focus:ring-4 focus:ring-brand-500/20 outline-none transition text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-2">Type of website</label>
+              <select id="projectType"
+                      class="w-full px-4 py-3 rounded-xl border border-brand-200 bg-brand-50 focus:bg-white focus:border-brand-500 focus:ring-4 focus:ring-brand-500/20 outline-none transition text-sm appearance-none cursor-pointer">
+                <option value="shipping">🚚 Shipping / Logistics</option>
+                <option value="crypto">₿ Crypto Broker</option>
+                <option value="banking">🏦 Online Banking</option>
+                <option value="ecommerce">🛒 E-commerce</option>
+                <option value="custom" selected>✨ Custom / Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-2">Budget range (optional)</label>
+              <select id="budget"
+                      class="w-full px-4 py-3 rounded-xl border border-brand-200 bg-brand-50 focus:bg-white focus:border-brand-500 focus:ring-4 focus:ring-brand-500/20 outline-none transition text-sm appearance-none cursor-pointer">
+                <option value="">Select a range</option>
+                <option value="1-5k">$1k – $5k</option>
+                <option value="5-10k">$5k – $10k</option>
+                <option value="10-25k">$10k – $25k</option>
+                <option value="25k+">$25k+</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-semibold text-slate-700 mb-2">Describe your idea</label>
+              <textarea id="message" rows="5" required
+                        placeholder="I want to build a platform where users can track shipments and pay for labels..."
+                        class="w-full px-4 py-3 rounded-xl border border-brand-200 bg-brand-50 focus:bg-white focus:border-brand-500 focus:ring-4 focus:ring-brand-500/20 outline-none transition text-sm resize-none"></textarea>
+            </div>
+
+            <button type="submit"
+                    class="w-full py-4 rounded-xl bg-gradient-to-r from-slate-900 to-slate-800 text-white font-bold hover:from-brand-500 hover:to-brand-400 hover:text-slate-900 hover:shadow-xl hover:shadow-brand-500/30 transition-all flex items-center justify-center gap-2 group">
+              <i class="fa-solid fa-paper-plane group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+              Send project idea
+            </button>
+
+            <p class="text-xs text-center text-slate-500">
+              <i class="fa-solid fa-lock text-[10px] mr-1"></i>
+              Your idea stays confidential. NDA available on request.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- FOOTER -->
+  <!-- ============================================================= -->
+  <footer class="bg-slate-900 text-slate-400 py-14">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid md:grid-cols-4 gap-10 mb-10">
+
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <img src="Print_Transparent.svg" alt="Drizzy Studios logo" class="brand-mark h-14 w-auto object-contain" />
+            <div class="flex flex-col leading-none">
+              <span class="font-display font-black text-base text-white drizzy-wordmark">DRIZZY</span>
+              <span class="font-display font-bold text-[10px] tracking-[0.35em] text-brand-400 mt-0.5">STUDIOS</span>
+            </div>
+          </div>
+          <p class="max-w-sm text-sm leading-relaxed">
+            DRIZZY STUDIOS turns your ideas into fast, secure and beautiful websites. Shipping platforms, crypto brokers, online banking and custom web apps.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-white mb-4">Services</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#services" class="hover:text-brand-400 transition">Shipping & Logistics</a></li>
+            <li><a href="#services" class="hover:text-brand-400 transition">Crypto Broker</a></li>
+            <li><a href="#services" class="hover:text-brand-400 transition">Online Banking</a></li>
+            <li><a href="#services" class="hover:text-brand-400 transition">Custom Web Apps</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-white mb-4">Company</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#process" class="hover:text-brand-400 transition">Process</a></li>
+            <li><a href="#work" class="hover:text-brand-400 transition">Work</a></li>
+            <li><a href="#contact" class="hover:text-brand-400 transition">Contact</a></li>
+            <li><a href="#contact" class="hover:text-brand-400 transition">Get a quote</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm">
+        <p>© 2025 DRIZZY STUDIOS. All rights reserved.</p>
+        <div class="flex items-center gap-5">
+          <a href="#" class="hover:text-brand-400 transition"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" class="hover:text-brand-400 transition"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#" class="hover:text-brand-400 transition"><i class="fa-brands fa-github"></i></a>
+          <a href="#" class="hover:text-brand-400 transition"><i class="fa-brands fa-dribbble"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================= -->
+  <!-- SCRIPTS -->
+  <!-- ============================================================= -->
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    document.getElementById('ideaForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim() || 'Client';
+      const email = document.getElementById('email').value.trim();
+      const type = document.getElementById('projectType').value;
+      const budget = document.getElementById('budget').value || 'Not specified';
+      const message = document.getElementById('message').value.trim();
+      const typeText = {
+        shipping: 'Shipping / Logistics',
+        crypto: 'Crypto Broker',
+        banking: 'Online Banking',
+        ecommerce: 'E-commerce',
+        custom: 'Custom / Other'
+      }[type] || 'Custom / Other';
+
+      const subject = encodeURIComponent(`Project Idea from ${name} — ${typeText}`);
+      const body = encodeURIComponent(
+        `Name: ${name}\n` +
+        `Email: ${email}\n` +
+        `Project Type: ${typeText}\n` +
+        `Budget: ${budget}\n\n` +
+        `Project Idea:\n${message}`
+      );
+
+      window.location.href = `mailto:canadiandrizzy@gmail.com?subject=${subject}&body=${body}`;
+      this.reset();
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-fade-up');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('#services .group, #process > div > div, #work .group, #contact .grid > div').forEach(el => {
+      el.style.opacity = '0';
+      observer.observe(el);
+      el.addEventListener('animationend', () => { el.style.opacity = '1'; });
+    });
+  </script>
+</body>
+</html>
