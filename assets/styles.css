@@ -631,12 +631,12 @@ button {
 
 .hero-orbit-slot {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
 }
 
-.hero-orbit-slot--fade { top: 22px; left: 4px; }
-.hero-orbit-slot--vale { top: 34px; right: 4px; }
-.hero-orbit-slot--clean { left: 50%; bottom: 8px; transform: translateX(-50%); }
+.hero-orbit-slot--fade { top: 28%; left: 12%; }
+.hero-orbit-slot--vale { top: 22%; right: 12%; }
+.hero-orbit-slot--clean { left: 50%; bottom: 18%; transform: translateX(-50%); }
 
 .hero-orbit-card {
   display: grid;
@@ -1453,12 +1453,12 @@ button {
   }
 
   .hero-emblem {
-    width: min(92px, 26%);
+    width: min(156px, 44%);
   }
 
-  .hero-orbit-slot--fade { top: 4px; left: 0; }
-  .hero-orbit-slot--vale { top: 8px; right: 0; }
-  .hero-orbit-slot--clean { left: 50%; bottom: 0; transform: translateX(-50%); }
+  .hero-orbit-slot--fade { top: 30%; left: 6%; }
+  .hero-orbit-slot--vale { top: 26%; right: 14%; }
+  .hero-orbit-slot--clean { left: 50%; bottom: 16%; transform: translateX(-50%); }
 
   .hero-orbit-card {
     width: 86px;
@@ -1528,7 +1528,7 @@ button {
 
 @media (max-width: 380px) {
   .hero-emblem {
-    width: 80px;
+    width: 136px;
   }
 
   .hero-orbit-card {
