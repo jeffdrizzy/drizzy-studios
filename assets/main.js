@@ -144,6 +144,24 @@
   if (hashDemo[location.hash]) showDemo(hashDemo[location.hash], false);
   else showDemo("demo-fade", false);
 
+  const scrollToSection = (id) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  };
+
+  document.querySelectorAll("[data-hero-demo]").forEach((card) => {
+    card.addEventListener("click", (event) => {
+      const demoId = card.getAttribute("data-hero-demo");
+      if (!demoId) return;
+      event.preventDefault();
+      showDemo(demoId, false);
+      scrollToSection("work");
+      if (history.replaceState) history.replaceState(null, "", "#work");
+    });
+  });
+
   const serviceList = document.getElementById("serviceList");
   const selectedService = document.getElementById("selectedService");
   const selectedDuration = document.getElementById("selectedDuration");
