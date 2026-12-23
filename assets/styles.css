@@ -622,9 +622,9 @@ button {
   width: 162px;
   min-height: 64px;
   padding: 8px 10px 8px 8px;
-  background: var(--white);
-  border: 1px solid var(--hairline);
-  box-shadow: 0 14px 30px rgba(0, 37, 131, 0.08);
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
   color: var(--ink);
   transform: translate3d(0, 0, 0);
   will-change: transform;
@@ -636,8 +636,8 @@ button {
   width: 52px;
   height: 42px;
   overflow: hidden;
-  border: 1px solid var(--hairline);
-  background: var(--alabaster);
+  border: 1px solid transparent;
+  background: transparent;
 }
 
 .hero-orbit-preview img {
@@ -662,6 +662,7 @@ button {
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
+  text-shadow: 0 0 4px #fff, 0 0 8px #fff, 0 1px 2px #fff;
 }
 
 .hero-orbit-meta small {
@@ -670,6 +671,7 @@ button {
   font-weight: 600;
   letter-spacing: 0.01em;
   line-height: 1.25;
+  text-shadow: 0 0 4px #fff, 0 0 8px #fff, 0 1px 2px #fff;
 }
 
 .hero-orbit-slot--fade .hero-orbit-card {
@@ -691,7 +693,7 @@ button {
 .hero-orbit-card:focus-visible {
   animation-play-state: paused;
   border-color: #002583;
-  box-shadow: 0 0 0 1px #ffb800, 0 16px 34px rgba(0, 37, 131, 0.16);
+  box-shadow: 0 0 0 1px #ffb800;
   outline: none;
 }
 
@@ -1429,25 +1431,24 @@ button {
   .hero-orbit-slot--clean { left: 50%; bottom: 16%; transform: translateX(-50%); }
 
   .hero-orbit-card {
-    width: 86px;
-    min-height: 64px;
-    grid-template-columns: 1fr;
-    justify-items: start;
-    gap: 4px;
-    padding: 5px;
+    width: 138px;
+    min-height: 54px;
+    grid-template-columns: 42px 1fr;
+    gap: 7px;
+    padding: 6px 8px 6px 6px;
   }
 
   .hero-orbit-preview {
-    width: 100%;
-    height: 28px;
+    width: 42px;
+    height: 34px;
   }
 
   .hero-orbit-meta strong {
-    font-size: 0.62rem;
+    font-size: 0.68rem;
   }
 
   .hero-orbit-meta small {
-    font-size: 0.54rem;
+    font-size: 0.58rem;
   }
 
   .hero-orbit-slot--fade .hero-orbit-card { animation-name: dance-fade-mobile; }
@@ -1500,7 +1501,7 @@ button {
   }
 
   .hero-orbit-card {
-    width: 78px;
+    width: 124px;
   }
 }
 
@@ -2417,20 +2418,25 @@ button {
   }
 
   html:not([data-theme="light"]) .hero-orbit-card {
-    background: #0e0e0e;
-    border-color: #222222;
-    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
   }
 
   html:not([data-theme="light"]) .hero-orbit-preview {
-    border-color: #222222;
-    background: #141414;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  html:not([data-theme="light"]) .hero-orbit-meta strong,
+  html:not([data-theme="light"]) .hero-orbit-meta small {
+    text-shadow: 0 0 4px #050505, 0 0 8px #050505, 0 1px 2px #050505;
   }
 
   html:not([data-theme="light"]) .hero-orbit-card:hover,
   html:not([data-theme="light"]) .hero-orbit-card:focus-visible {
     border-color: #ffb800;
-    box-shadow: 0 0 0 1px #002583, 0 18px 36px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 0 1px #002583;
   }
 
   html:not([data-theme="light"]) .theme-toggle {
@@ -2491,20 +2497,25 @@ html[data-theme="dark"] .hero-emblem {
 }
 
 html[data-theme="dark"] .hero-orbit-card {
-  background: #0e0e0e;
-  border-color: #222222;
-  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
 }
 
 html[data-theme="dark"] .hero-orbit-preview {
-  border-color: #222222;
-  background: #141414;
+  border-color: transparent;
+  background: transparent;
+}
+
+html[data-theme="dark"] .hero-orbit-meta strong,
+html[data-theme="dark"] .hero-orbit-meta small {
+  text-shadow: 0 0 4px #050505, 0 0 8px #050505, 0 1px 2px #050505;
 }
 
 html[data-theme="dark"] .hero-orbit-card:hover,
 html[data-theme="dark"] .hero-orbit-card:focus-visible {
   border-color: #ffb800;
-  box-shadow: 0 0 0 1px #002583, 0 18px 36px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 0 1px #002583;
 }
 
 html[data-theme="dark"] .theme-toggle {
