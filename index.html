@@ -5,8 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Drizzy Studios — Websites and tools that win customers</title>
   <meta name="description" content="Drizzy Studios builds small business websites, landing pages, quote tools, and online stores. Try the live demos, then send a ready-to-send project brief." />
-  <meta name="theme-color" content="#002583" />
-  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#070B14" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("drizzy-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="canonical" href="https://drizzy-studios.pages.dev/" />
 
   <meta property="og:type" content="website" />
@@ -24,13 +35,13 @@
   <meta name="twitter:description" content="Websites and tools that help small businesses get more customers." />
   <meta name="twitter:image" content="https://drizzy-studios.pages.dev/assets/images/og-cover.jpg" />
 
-  <link rel="icon" href="favicon.svg?v=20261223" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="assets/logo-mark.svg?v=20261223" />
+  <link rel="icon" href="favicon.svg?v=20261223b" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/logo-mark.svg?v=20261223b" />
 
   <link rel="preload" href="assets/fonts/cormorant-garamond-500.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/plus-jakarta-sans-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/styles.css?v=20261223" as="style" />
-  <link rel="stylesheet" href="assets/styles.css?v=20261223" />
+  <link rel="preload" href="assets/styles.css?v=20261223b" as="style" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261223b" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -38,7 +49,8 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="Drizzy Studios home">
-        <img src="assets/logo-mark.svg?v=20261223" width="38" height="50" alt="" />
+        <img class="logo-light" src="assets/logo-mark.svg?v=20261223b" width="38" height="50" alt="" />
+        <img class="logo-dark" src="assets/logo-mark-dark.svg?v=20261223b" width="38" height="50" alt="" />
         <span class="brand-text">
           <span class="brand-name">DRIZZY</span>
           <span class="brand-sub">STUDIOS</span>
@@ -53,9 +65,14 @@
         <a class="btn btn-ink" href="#inquire">Start a project</a>
       </nav>
 
-      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open menu">
-        <span></span>
-      </button>
+      <div class="header-tools">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme">
+          <span class="theme-toggle-label">Dark</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open menu">
+          <span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -96,7 +113,8 @@
         </div>
 
         <div class="hero-visual reveal">
-          <img class="hero-emblem" src="assets/logo-mark.svg?v=20261223" width="360" height="468" alt="Drizzy Studios ribbon D emblem" />
+          <img class="hero-emblem logo-light" src="assets/logo-mark.svg?v=20261223b" width="360" height="468" alt="Drizzy Studios ribbon D emblem" />
+          <img class="hero-emblem logo-dark" src="assets/logo-mark-dark.svg?v=20261223b" width="360" height="468" alt="Drizzy Studios ribbon D emblem" />
         </div>
       </div>
     </section>
@@ -391,7 +409,10 @@
               <div class="frame-url">vale.example — demo</div>
             </div>
             <div class="store-hero">
-              <img src="assets/images/vale-room.webp" width="1400" height="788" alt="A quiet living room styled with Vale home pieces" />
+              <picture>
+                <source srcset="assets/images/store/hero.webp" type="image/webp" />
+                <img src="assets/images/store/hero.jpg" width="1400" height="788" alt="A bright boutique rail of unbranded clothing in a modern store" />
+              </picture>
               <div>
                 <p class="mono">Vale</p>
                 <h4 class="display">Quiet pieces, made to keep.</h4>
@@ -412,7 +433,10 @@
             <div class="store-layout">
               <div class="product-grid" id="productGrid">
                 <article class="product-card" data-category="apparel" data-id="shirt" data-name="Washed linen shirt" data-price="92">
-                  <img src="assets/images/vale/shirt.svg" width="320" height="240" alt="" />
+                  <picture>
+                  <source srcset="assets/images/store/shirt.webp" type="image/webp" />
+                  <img src="assets/images/store/shirt.jpg" width="800" height="600" alt="Washed linen shirt on a wooden hanger" loading="lazy" />
+                </picture>
                   <div class="product-body">
                     <p class="mono">Apparel</p>
                     <h4>Washed linen shirt</h4>
@@ -428,7 +452,10 @@
                   </div>
                 </article>
                 <article class="product-card" data-category="apparel" data-id="crew" data-name="Merino crew" data-price="78">
-                  <img src="assets/images/vale/crew.svg" width="320" height="240" alt="" />
+                  <picture>
+                  <source srcset="assets/images/store/crew.webp" type="image/webp" />
+                  <img src="assets/images/store/crew.jpg" width="800" height="600" alt="Plain white crew-neck sweatshirt" loading="lazy" />
+                </picture>
                   <div class="product-body">
                     <p class="mono">Apparel</p>
                     <h4>Merino crew</h4>
@@ -444,7 +471,10 @@
                   </div>
                 </article>
                 <article class="product-card" data-category="accessories" data-id="scarf" data-name="Silk scarf" data-price="54">
-                  <img src="assets/images/vale/scarf.svg" width="320" height="240" alt="" />
+                  <picture>
+                  <source srcset="assets/images/store/scarf.webp" type="image/webp" />
+                  <img src="assets/images/store/scarf.jpg" width="800" height="600" alt="Folded ivory silk scarf" loading="lazy" />
+                </picture>
                   <div class="product-body">
                     <p class="mono">Accessories</p>
                     <h4>Silk scarf</h4>
@@ -459,7 +489,10 @@
                   </div>
                 </article>
                 <article class="product-card" data-category="accessories" data-id="cardcase" data-name="Leather card case" data-price="46">
-                  <img src="assets/images/vale/cardcase.svg" width="320" height="240" alt="" />
+                  <picture>
+                  <source srcset="assets/images/store/cardcase.webp" type="image/webp" />
+                  <img src="assets/images/store/cardcase.jpg" width="800" height="600" alt="Brown leather card case" loading="lazy" />
+                </picture>
                   <div class="product-body">
                     <p class="mono">Accessories</p>
                     <h4>Leather card case</h4>
@@ -474,7 +507,10 @@
                   </div>
                 </article>
                 <article class="product-card" data-category="home" data-id="cup" data-name="Stoneware cup" data-price="28">
-                  <img src="assets/images/vale/cup.svg" width="320" height="240" alt="" />
+                  <picture>
+                  <source srcset="assets/images/store/cup.webp" type="image/webp" />
+                  <img src="assets/images/store/cup.jpg" width="800" height="600" alt="Plain white stoneware cup" loading="lazy" />
+                </picture>
                   <div class="product-body">
                     <p class="mono">Home</p>
                     <h4>Stoneware cup</h4>
@@ -489,7 +525,10 @@
                   </div>
                 </article>
                 <article class="product-card" data-category="home" data-id="tray" data-name="Oak serving tray" data-price="64">
-                  <img src="assets/images/vale/tray.svg" width="320" height="240" alt="" />
+                  <picture>
+                  <source srcset="assets/images/store/tray.webp" type="image/webp" />
+                  <img src="assets/images/store/tray.jpg" width="800" height="600" alt="Wooden serving tray with a patterned inlay" loading="lazy" />
+                </picture>
                   <div class="product-body">
                     <p class="mono">Home</p>
                     <h4>Oak serving tray</h4>
@@ -498,7 +537,10 @@
                   </div>
                 </article>
                 <article class="product-card" data-category="home" data-id="throw" data-name="Wool throw" data-price="118">
-                  <img src="assets/images/vale/throw.svg" width="320" height="240" alt="" />
+                  <picture>
+                  <source srcset="assets/images/store/throw.webp" type="image/webp" />
+                  <img src="assets/images/store/throw.jpg" width="800" height="600" alt="Soft cream wool throw" loading="lazy" />
+                </picture>
                   <div class="product-body">
                     <p class="mono">Home</p>
                     <h4>Wool throw</h4>
@@ -513,7 +555,10 @@
                   </div>
                 </article>
                 <article class="product-card" data-category="home" data-id="pillow" data-name="Linen pillow" data-price="42">
-                  <img src="assets/images/vale/pillow.svg" width="320" height="240" alt="" />
+                  <picture>
+                  <source srcset="assets/images/store/pillow.webp" type="image/webp" />
+                  <img src="assets/images/store/pillow.jpg" width="800" height="600" alt="White linen pillow" loading="lazy" />
+                </picture>
                   <div class="product-body">
                     <p class="mono">Home</p>
                     <h4>Linen pillow</h4>
@@ -616,7 +661,10 @@
             <a class="work-link" href="#inquire">Start with this</a>
           </article>
           <article class="package-card reveal">
-            <img src="assets/images/vale-room.webp" width="1400" height="788" alt="" />
+            <picture>
+              <source srcset="assets/images/store/hero.webp" type="image/webp" />
+              <img src="assets/images/store/hero.jpg" width="1400" height="788" alt="" />
+            </picture>
             <p class="mono">Quoted in the brief</p>
             <h3>Online Store</h3>
             <p>For boutiques and makers who need a catalogue, a bag, and a clear checkout.</p>
@@ -789,7 +837,8 @@
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="assets/logo-lockup.svg?v=20261223" width="168" height="181" alt="Drizzy Studios" />
+          <img class="logo-light" src="assets/logo-lockup.svg?v=20261223b" width="168" height="181" alt="Drizzy Studios" />
+          <img class="logo-dark" src="assets/logo-lockup-dark.svg?v=20261223b" width="168" height="181" alt="Drizzy Studios" />
           <p>Drizzy Studios builds websites, landing pages, quote tools and online stores for small businesses. You Dream It, I Build It.</p>
         </div>
         <div>
@@ -820,6 +869,6 @@
   </footer>
 
   <p class="toast" id="toast" role="status" aria-live="polite"></p>
-  <script src="assets/main.js?v=20261223" defer></script>
+  <script src="assets/main.js?v=20261223b" defer></script>
 </body>
 </html>

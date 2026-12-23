@@ -1,6 +1,51 @@
 (() => {
   document.documentElement.classList.add("js");
 
+  const themeToggle = document.getElementById("themeToggle");
+  const themeMedia = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeMetas = document.querySelectorAll('meta[name="theme-color"]');
+
+  const resolvedTheme = () => {
+    const chosen = document.documentElement.getAttribute("data-theme");
+    if (chosen === "light" || chosen === "dark") return chosen;
+    return themeMedia.matches ? "dark" : "light";
+  };
+
+  const syncThemeChrome = () => {
+    const theme = resolvedTheme();
+    if (themeToggle) {
+      const next = theme === "dark" ? "light" : "dark";
+      themeToggle.setAttribute("aria-label", next === "dark" ? "Switch to dark theme" : "Switch to light theme");
+      const label = themeToggle.querySelector(".theme-toggle-label");
+      if (label) label.textContent = next === "dark" ? "Dark" : "Light";
+    }
+    themeMetas.forEach((meta) => {
+      const media = meta.getAttribute("media") || "";
+      if (document.documentElement.hasAttribute("data-theme")) {
+        meta.setAttribute("content", theme === "dark" ? "#070B14" : "#FFFFFF");
+        meta.removeAttribute("media");
+      } else if (media.includes("dark")) {
+        meta.setAttribute("content", "#070B14");
+      } else if (media.includes("light")) {
+        meta.setAttribute("content", "#FFFFFF");
+      }
+    });
+  };
+
+  themeToggle?.addEventListener("click", () => {
+    const next = resolvedTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("drizzy-theme", next);
+    } catch (error) {}
+    syncThemeChrome();
+  });
+
+  themeMedia.addEventListener("change", () => {
+    if (!document.documentElement.hasAttribute("data-theme")) syncThemeChrome();
+  });
+  syncThemeChrome();
+
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 
