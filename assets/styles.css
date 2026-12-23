@@ -1943,9 +1943,15 @@ button {
   padding: 0 0 24px;
 }
 
+.package-card picture,
 .package-card img {
   height: 220px;
   border-bottom: 1px solid var(--hairline);
+}
+
+.package-card picture img {
+  height: 100%;
+  border-bottom: 0;
 }
 
 .package-card .mono,
