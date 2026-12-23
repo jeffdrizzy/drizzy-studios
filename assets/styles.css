@@ -489,25 +489,14 @@ button {
 }
 
 .hero-visual {
-  position: relative;
-  min-height: 540px;
+  display: grid;
+  place-items: center;
+  min-height: 460px;
 }
 
 .hero-emblem {
-  position: absolute;
-  top: 0;
-  right: 4%;
-  width: min(250px, 52%);
-  z-index: 1;
+  width: min(360px, 78%);
   filter: drop-shadow(0 18px 30px rgba(15, 17, 21, 0.08));
-}
-
-.hero-frame {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 8px;
-  z-index: 2;
 }
 
 /* Browser frame */
@@ -562,7 +551,7 @@ button {
 .frame img {
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9.2;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top center;
 }
@@ -1119,19 +1108,11 @@ button {
 
   .hero-visual {
     min-height: 0;
-    display: grid;
-    gap: 20px;
+    padding: 12px 0 8px;
   }
 
-  .hero-emblem,
-  .hero-frame {
-    position: static;
-    width: min(168px, 48%);
-    margin-inline: auto;
-  }
-
-  .hero-frame {
-    width: 100%;
+  .hero-emblem {
+    width: min(220px, 62%);
   }
 
   .service-grid,
