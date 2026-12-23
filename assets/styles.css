@@ -1501,48 +1501,54 @@ button {
 
   .hero-stage {
     width: 100%;
-    height: 468px;
+    height: 430px;
   }
 
   .hero-orbit {
-    inset: 18%;
+    inset: 22%;
   }
 
   .hero-orbit-inner {
-    inset: 29%;
+    inset: 33%;
   }
 
   .hero-emblem {
-    width: min(124px, 34%);
+    width: min(92px, 26%);
   }
 
-  .hero-orbit-slot--fade { top: 6px; left: 0; }
-  .hero-orbit-slot--strong { top: 10px; right: 0; }
-  .hero-orbit-slot--clean { top: 42%; left: 0; }
-  .hero-orbit-slot--vale { top: 44%; right: 0; }
-  .hero-orbit-slot--app { bottom: 2px; }
+  .hero-orbit-slot--fade { top: 4px; left: 0; }
+  .hero-orbit-slot--strong { top: 8px; right: 0; }
+  .hero-orbit-slot--clean { top: 40%; left: 0; }
+  .hero-orbit-slot--vale { top: 42%; right: 0; }
+  .hero-orbit-slot--app { bottom: 0; }
 
   .hero-orbit-card {
-    width: 108px;
-    min-height: 76px;
+    width: 86px;
+    min-height: 64px;
     grid-template-columns: 1fr;
     justify-items: start;
-    gap: 6px;
-    padding: 6px;
+    gap: 4px;
+    padding: 5px;
   }
 
   .hero-orbit-preview {
     width: 100%;
-    height: 34px;
+    height: 28px;
   }
 
   .hero-orbit-meta strong {
-    font-size: 0.7rem;
+    font-size: 0.62rem;
   }
 
   .hero-orbit-meta small {
-    font-size: 0.6rem;
+    font-size: 0.54rem;
   }
+
+  .hero-orbit-slot--fade .hero-orbit-card { animation-name: dance-fade-mobile; }
+  .hero-orbit-slot--strong .hero-orbit-card { animation-name: dance-strong-mobile; }
+  .hero-orbit-slot--clean .hero-orbit-card { animation-name: dance-clean-mobile; }
+  .hero-orbit-slot--vale .hero-orbit-card { animation-name: dance-vale-mobile; }
+  .hero-orbit-slot--app .hero-orbit-card { animation-name: dance-app-mobile; }
 
   .section {
     padding: 72px 0;
@@ -1563,6 +1569,46 @@ button {
 
   .brand-name {
     letter-spacing: 0.12em;
+  }
+}
+
+@keyframes dance-fade-mobile {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); }
+  40% { transform: translate3d(3px, -6px, 0) rotate(1deg); }
+  72% { transform: translate3d(-2px, 3px, 0) rotate(-0.4deg); }
+}
+
+@keyframes dance-strong-mobile {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0.8deg); }
+  38% { transform: translate3d(-3px, -5px, 0) rotate(-1deg); }
+  70% { transform: translate3d(2px, 4px, 0) rotate(0.5deg); }
+}
+
+@keyframes dance-clean-mobile {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-0.6deg); }
+  45% { transform: translate3d(2px, 5px, 0) rotate(0.8deg); }
+  75% { transform: translate3d(-3px, -3px, 0) rotate(-0.7deg); }
+}
+
+@keyframes dance-vale-mobile {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(1deg); }
+  42% { transform: translate3d(-2px, 4px, 0) rotate(-0.8deg); }
+  74% { transform: translate3d(3px, -4px, 0) rotate(0.4deg); }
+}
+
+@keyframes dance-app-mobile {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-0.7deg); }
+  36% { transform: translate3d(4px, -4px, 0) rotate(0.9deg); }
+  68% { transform: translate3d(-3px, 3px, 0) rotate(-0.5deg); }
+}
+
+@media (max-width: 380px) {
+  .hero-emblem {
+    width: 80px;
+  }
+
+  .hero-orbit-card {
+    width: 78px;
   }
 }
 
