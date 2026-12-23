@@ -15,9 +15,9 @@
     const theme = resolvedTheme();
     if (themeToggle) {
       const next = theme === "dark" ? "light" : "dark";
-      themeToggle.setAttribute("aria-label", next === "dark" ? "Switch to dark theme" : "Switch to light theme");
-      const label = themeToggle.querySelector(".theme-toggle-label");
-      if (label) label.textContent = next === "dark" ? "Dark" : "Light";
+      const action = next === "dark" ? "Turn on dark mode" : "Turn on light mode";
+      themeToggle.setAttribute("aria-label", action);
+      themeToggle.setAttribute("title", action);
     }
     themeMetas.forEach((meta) => {
       const media = meta.getAttribute("media") || "";
