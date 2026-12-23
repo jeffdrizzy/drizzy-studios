@@ -80,16 +80,18 @@
 
 :root {
   --white: #ffffff;
-  --alabaster: #f9f8f5;
-  --hairline: #eae7e0;
-  --ink: #0f1115;
-  --slate: #565c68;
-  --gold: #b8862c;
-  --gold-bright: #c99d46;
-  --gold-ink: #7a5a1c;
-  --gold-soft: #f4ead4;
-  --shadow: 0 18px 50px rgba(15, 17, 21, 0.08);
-  --shadow-lg: 0 28px 70px rgba(15, 17, 21, 0.12);
+  --alabaster: #e5e8ef;
+  --hairline: #e5e8ef;
+  --ink: #111827;
+  --brand: #002583;
+  --brand-deep: #001959;
+  --slate: #334155;
+  --gold: #ffb800;
+  --gold-bright: #ffb800;
+  --gold-ink: #002583;
+  --gold-soft: #fff6d6;
+  --shadow: 0 18px 50px rgba(0, 37, 131, 0.08);
+  --shadow-lg: 0 28px 70px rgba(0, 37, 131, 0.12);
   --header-h: 76px;
   --max: 1180px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -152,7 +154,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--brand);
   outline-offset: 3px;
 }
 
@@ -161,7 +163,7 @@ button {
   left: 16px;
   top: -48px;
   z-index: 100;
-  background: var(--ink);
+  background: var(--brand);
   color: var(--white);
   padding: 10px 14px;
 }
@@ -289,6 +291,11 @@ button {
   color: var(--ink);
 }
 
+.nav-desktop a.btn-ink,
+.nav-desktop a.btn-ink:hover {
+  color: var(--white);
+}
+
 .nav-desktop a::after {
   content: "";
   position: absolute;
@@ -328,12 +335,12 @@ button {
 }
 
 .btn-ink {
-  background: var(--ink);
+  background: var(--brand);
   color: var(--white);
 }
 
 .btn-ink:hover {
-  background: #1c2028;
+  background: var(--brand-deep);
   box-shadow: var(--shadow);
 }
 
@@ -350,7 +357,7 @@ button {
 
 .btn-gold {
   background: var(--gold);
-  color: var(--white);
+  color: var(--ink);
 }
 
 .menu-toggle {
@@ -496,7 +503,7 @@ button {
 
 .hero-emblem {
   width: min(360px, 78%);
-  filter: drop-shadow(0 18px 30px rgba(15, 17, 21, 0.08));
+  filter: drop-shadow(0 18px 30px rgba(0, 37, 131, 0.10));
 }
 
 /* Browser frame */
@@ -511,8 +518,8 @@ button {
 
 .frame:hover {
   transform: translateY(-6px);
-  border-color: #ddd6c8;
-  box-shadow: 0 34px 80px rgba(15, 17, 21, 0.14);
+  border-color: #cfd5e2;
+  box-shadow: 0 34px 80px rgba(0, 37, 131, 0.14);
 }
 
 .frame-bar {
@@ -534,7 +541,7 @@ button {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #d8d3c8;
+  background: #c5ccda;
 }
 
 .frame-url {
@@ -607,7 +614,7 @@ button {
 .service-card:hover,
 .service-card:focus-within {
   transform: translateY(-5px);
-  border-color: #d9d0be;
+  border-color: #cfd5e2;
   box-shadow: var(--shadow);
 }
 
@@ -675,8 +682,8 @@ button {
 
 .filter-btn[aria-pressed="true"],
 .filter-btn:hover {
-  border-color: var(--ink);
-  color: var(--ink);
+  border-color: var(--brand);
+  color: var(--brand);
 }
 
 .work-feature {
@@ -725,7 +732,7 @@ button {
 .work-card:hover {
   transform: translateY(-5px);
   box-shadow: var(--shadow);
-  border-color: #d9d0be;
+  border-color: #cfd5e2;
 }
 
 .work-card .frame {
@@ -928,7 +935,7 @@ button {
   outline: none;
   background: var(--white);
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(184, 134, 44, 0.15);
+  box-shadow: 0 0 0 3px rgba(0, 37, 131, 0.16);
 }
 
 .field .error {
@@ -976,12 +983,12 @@ button {
 
 .choice input:checked + span,
 .choice input:focus-visible + span {
-  border-color: var(--ink);
-  color: var(--ink);
+  border-color: var(--brand);
+  color: var(--brand);
 }
 
 .choice input:focus-visible + span {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
 
@@ -1243,9 +1250,10 @@ button {
 }
 
 .demo-tab[aria-selected="true"] {
-  border-color: var(--ink);
-  background: var(--ink);
+  border-color: var(--brand);
+  background: var(--brand);
   color: var(--white);
+  box-shadow: inset 0 -3px 0 var(--gold);
 }
 
 .js .demo-panel[hidden] {
@@ -1620,8 +1628,8 @@ button {
 .seg button.is-active,
 .toggle.is-active,
 .pill-btn[aria-pressed="true"] {
-  border-color: var(--ink);
-  color: var(--ink);
+  border-color: var(--brand);
+  color: var(--brand);
   background: var(--alabaster);
 }
 
@@ -1896,7 +1904,7 @@ button {
   z-index: 80;
   margin: 0;
   padding: 12px 14px;
-  background: var(--ink);
+  background: var(--brand);
   color: var(--white);
   font-size: 0.84rem;
   opacity: 0;
