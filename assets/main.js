@@ -22,10 +22,10 @@
     themeMetas.forEach((meta) => {
       const media = meta.getAttribute("media") || "";
       if (document.documentElement.hasAttribute("data-theme")) {
-        meta.setAttribute("content", theme === "dark" ? "#070B14" : "#FFFFFF");
+        meta.setAttribute("content", theme === "dark" ? "#050505" : "#FFFFFF");
         meta.removeAttribute("media");
       } else if (media.includes("dark")) {
-        meta.setAttribute("content", "#070B14");
+        meta.setAttribute("content", "#050505");
       } else if (media.includes("light")) {
         meta.setAttribute("content", "#FFFFFF");
       }
