@@ -322,17 +322,19 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--line-strong);
-  background: var(--white);
+  border: 0;
+  background: transparent;
   color: #002583;
 }
 
 .theme-toggle:hover {
-  border-color: #002583;
+  color: #001959;
 }
 
 .theme-bulb {
   display: block;
+  width: 30px;
+  height: 30px;
   overflow: visible;
 }
 
@@ -2186,11 +2188,10 @@ button {
 
   html:not([data-theme="light"]) .theme-toggle {
     color: #f8fafc;
-    border-color: #243152;
   }
 
   html:not([data-theme="light"]) .theme-toggle:hover {
-    border-color: #ffb800;
+    color: #ffb800;
   }
 
   html:not([data-theme="light"]) .theme-bulb-filament {
@@ -2244,11 +2245,10 @@ html[data-theme="dark"] .hero-emblem {
 
 html[data-theme="dark"] .theme-toggle {
   color: #f8fafc;
-  border-color: #243152;
 }
 
 html[data-theme="dark"] .theme-toggle:hover {
-  border-color: #ffb800;
+  color: #ffb800;
 }
 
 html[data-theme="dark"] .theme-bulb-filament {
@@ -2261,7 +2261,6 @@ html[data-theme="dark"] .theme-bulb {
 
 html[data-theme="light"] .theme-toggle {
   color: #002583;
-  border-color: var(--line-strong);
 }
 
 html[data-theme="light"] .theme-bulb-filament {
