@@ -635,10 +635,8 @@ button {
 }
 
 .hero-orbit-slot--fade { top: 22px; left: 4px; }
-.hero-orbit-slot--strong { top: 34px; right: 4px; }
-.hero-orbit-slot--clean { top: 44%; left: 0; }
-.hero-orbit-slot--vale { top: 46%; right: 0; }
-.hero-orbit-slot--app { left: 50%; bottom: 8px; transform: translateX(-50%); }
+.hero-orbit-slot--vale { top: 34px; right: 4px; }
+.hero-orbit-slot--clean { left: 50%; bottom: 8px; transform: translateX(-50%); }
 
 .hero-orbit-card {
   display: grid;
@@ -677,36 +675,6 @@ button {
   object-position: 62% 42%;
 }
 
-.hero-orbit-preview--app {
-  position: relative;
-  display: grid;
-  align-content: center;
-  gap: 4px;
-  padding: 8px 7px;
-  background:
-    linear-gradient(180deg, #f7f8fb 0%, #eef1f7 100%);
-}
-
-.hero-orbit-preview--app i,
-.hero-orbit-preview--app b,
-.hero-orbit-preview--app em {
-  display: block;
-  height: 4px;
-  border-radius: 99px;
-  background: #cfd5e2;
-}
-
-.hero-orbit-preview--app i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #002583;
-  box-shadow: 0 0 0 3px rgba(255, 184, 0, 0.28);
-}
-
-.hero-orbit-preview--app b { width: 78%; }
-.hero-orbit-preview--app em { width: 54%; background: #ffb800; }
-
 .hero-orbit-meta {
   display: grid;
   gap: 2px;
@@ -733,24 +701,14 @@ button {
   animation-delay: -1.4s;
 }
 
-.hero-orbit-slot--strong .hero-orbit-card {
-  animation: dance-strong 7.6s ease-in-out infinite;
-  animation-delay: -3.1s;
-}
-
-.hero-orbit-slot--clean .hero-orbit-card {
-  animation: dance-clean 5.8s ease-in-out infinite;
-  animation-delay: -2.2s;
-}
-
 .hero-orbit-slot--vale .hero-orbit-card {
   animation: dance-vale 8.2s ease-in-out infinite;
   animation-delay: -4.6s;
 }
 
-.hero-orbit-slot--app .hero-orbit-card {
-  animation: dance-app 7.1s ease-in-out infinite;
-  animation-delay: -0.8s;
+.hero-orbit-slot--clean .hero-orbit-card {
+  animation: dance-clean 5.8s ease-in-out infinite;
+  animation-delay: -2.2s;
 }
 
 .hero-orbit-card:hover,
@@ -767,12 +725,6 @@ button {
   72% { transform: translate3d(-5px, 6px, 0) rotate(-0.5deg); }
 }
 
-@keyframes dance-strong {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(1.2deg); }
-  38% { transform: translate3d(-8px, -9px, 0) rotate(-1.5deg); }
-  70% { transform: translate3d(5px, 8px, 0) rotate(0.8deg); }
-}
-
 @keyframes dance-clean {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(-0.8deg); }
   45% { transform: translate3d(6px, 10px, 0) rotate(1.3deg); }
@@ -783,18 +735,6 @@ button {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(1.5deg); }
   42% { transform: translate3d(-6px, 9px, 0) rotate(-1.2deg); }
   74% { transform: translate3d(8px, -8px, 0) rotate(0.6deg); }
-}
-
-@keyframes dance-app {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); }
-  36% { transform: translate3d(9px, -8px, 0) rotate(1.4deg); }
-  68% { transform: translate3d(-8px, 7px, 0) rotate(-0.7deg); }
-}
-
-.anchor-alias {
-  display: block;
-  height: 0;
-  overflow: hidden;
 }
 
 /* Browser frame */
@@ -1517,10 +1457,8 @@ button {
   }
 
   .hero-orbit-slot--fade { top: 4px; left: 0; }
-  .hero-orbit-slot--strong { top: 8px; right: 0; }
-  .hero-orbit-slot--clean { top: 40%; left: 0; }
-  .hero-orbit-slot--vale { top: 42%; right: 0; }
-  .hero-orbit-slot--app { bottom: 0; }
+  .hero-orbit-slot--vale { top: 8px; right: 0; }
+  .hero-orbit-slot--clean { left: 50%; bottom: 0; transform: translateX(-50%); }
 
   .hero-orbit-card {
     width: 86px;
@@ -1545,10 +1483,8 @@ button {
   }
 
   .hero-orbit-slot--fade .hero-orbit-card { animation-name: dance-fade-mobile; }
-  .hero-orbit-slot--strong .hero-orbit-card { animation-name: dance-strong-mobile; }
-  .hero-orbit-slot--clean .hero-orbit-card { animation-name: dance-clean-mobile; }
   .hero-orbit-slot--vale .hero-orbit-card { animation-name: dance-vale-mobile; }
-  .hero-orbit-slot--app .hero-orbit-card { animation-name: dance-app-mobile; }
+  .hero-orbit-slot--clean .hero-orbit-card { animation-name: dance-clean-mobile; }
 
   .section {
     padding: 72px 0;
@@ -1578,12 +1514,6 @@ button {
   72% { transform: translate3d(-2px, 3px, 0) rotate(-0.4deg); }
 }
 
-@keyframes dance-strong-mobile {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(0.8deg); }
-  38% { transform: translate3d(-3px, -5px, 0) rotate(-1deg); }
-  70% { transform: translate3d(2px, 4px, 0) rotate(0.5deg); }
-}
-
 @keyframes dance-clean-mobile {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(-0.6deg); }
   45% { transform: translate3d(2px, 5px, 0) rotate(0.8deg); }
@@ -1594,12 +1524,6 @@ button {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(1deg); }
   42% { transform: translate3d(-2px, 4px, 0) rotate(-0.8deg); }
   74% { transform: translate3d(3px, -4px, 0) rotate(0.4deg); }
-}
-
-@keyframes dance-app-mobile {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(-0.7deg); }
-  36% { transform: translate3d(4px, -4px, 0) rotate(0.9deg); }
-  68% { transform: translate3d(-3px, 3px, 0) rotate(-0.5deg); }
 }
 
 @media (max-width: 380px) {
@@ -2547,18 +2471,6 @@ button {
     background: #141414;
   }
 
-  html:not([data-theme="light"]) .hero-orbit-preview--app {
-    background: linear-gradient(180deg, #161616 0%, #101010 100%);
-  }
-
-  html:not([data-theme="light"]) .hero-orbit-preview--app i {
-    background: #60a5fa;
-  }
-
-  html:not([data-theme="light"]) .hero-orbit-preview--app b {
-    background: #333333;
-  }
-
   html:not([data-theme="light"]) .hero-orbit-card:hover,
   html:not([data-theme="light"]) .hero-orbit-card:focus-visible {
     border-color: #ffb800;
@@ -2643,18 +2555,6 @@ html[data-theme="dark"] .hero-orbit-card {
 html[data-theme="dark"] .hero-orbit-preview {
   border-color: #222222;
   background: #141414;
-}
-
-html[data-theme="dark"] .hero-orbit-preview--app {
-  background: linear-gradient(180deg, #161616 0%, #101010 100%);
-}
-
-html[data-theme="dark"] .hero-orbit-preview--app i {
-  background: #60a5fa;
-}
-
-html[data-theme="dark"] .hero-orbit-preview--app b {
-  background: #333333;
 }
 
 html[data-theme="dark"] .hero-orbit-card:hover,
